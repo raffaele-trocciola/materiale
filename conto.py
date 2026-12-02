@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 class ContoBancario():
     
     def __init__ (self, intestatario):
