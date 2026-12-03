@@ -1,20 +1,27 @@
+# CLIENT HALF-DUPLEX
 import socket
 
-# 1. Creazione della socket
-s = socket.socket(socket.AF_INET, socket.SOCK_STREAM )
+HOST = "127.0.0.1"
+PORT = 8000
 
-# 2. Connessione al server remoto
-remote_ip = '127.0.0.1'
-remote_port = 8000
-s.connect( (remote_ip, remote_port)  )
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+s.connect((HOST, PORT))
+print(f"Connesso al server {HOST}:{PORT}")
 
 while True:
-    # 3. Invio messaggio
-    msg = input('>> ').strip()
+    # --- FASE 1: il client TRASMETTE ---
+    msg = input(">> ").strip()
     s.sendall(msg.encode())
-    if msg == 'exit':
+    if msg.lower() == "exit":
         break
 
-# 4. Chiusura del socket
+    # --- FASE 2: il client RICEVE (tocca al server) ---
+    data = s.recv(4096)
+    risposta = data.decode().strip()
+    print(f"Server: {risposta}")
+    if risposta.lower() == "exit":
+        break
+
+print("Chat chiusa")
 s.close()
 

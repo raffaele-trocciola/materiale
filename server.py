@@ -1,33 +1,33 @@
+# SERVER HALF-DUPLEX
 import socket
 
-# 1. Creazione della socket
+HOST = "127.0.0.1"
+PORT = 8000
+
 s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)  # evita "Address already in use"
+s.bind((HOST, PORT))
+s.listen(1)
+print(f"Server in ascolto su {HOST}:{PORT}")
 
-local_host = "127.0.0.1"
-local_port = 8000
-# 2. binding -> associare la socket all'IP e alla porta
-s.bind(  (local_host, local_port)    )
-print(f'Socket creata e associata a {local_host}:{local_port}')
-
-# 3. Ascolto (listen)
-s.listen ( 10 )
-print('Socket in ascolto')
-
-# 4. Accettare la connessione
-print('Attesa ...')
 conn, addr = s.accept()
-ip_remote = addr[0]
-port_remote =  str(addr[1])
-print(f'Connessione da {ip_remote}:{port_remote}')
+print(f"Connesso con {addr[0]}:{addr[1]}")
 
-# 5. Ricezione del messaggio
 while True:
-    msg = conn.recv(4096).strip()
-    msg = msg.decode()  # da bytes a stringa
-    if msg == 'exit':
+    # --- FASE 1: il server RICEVE (il client parla) ---
+    data = conn.recv(4096)
+    msg = data.decode().strip()
+    print(f"Client: {msg}")
+    if msg.lower() == "exit":
         break
-    print (msg)
 
-# 6. Chiusura delle scoket
+    # --- FASE 2: il server TRASMETTE (tocca al server) ---
+    risposta = input(">> ").strip()
+    conn.sendall(risposta.encode())
+    if risposta.lower() == "exit":
+        break
+
+print("Chat chiusa")
 conn.close()
 s.close()
+
