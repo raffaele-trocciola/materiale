@@ -1,0 +1,647 @@
+<!doctype html>
+<html style='font-size:17px !important'>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'><style type='text/css'>html {overflow-x: initial !important;}</style>
+<style type='text/css'  id="style-base">:root { --bg-color: #ffffff; --text-color: #333333; --select-text-bg-color: #B5D6FC; --select-text-font-color: auto; --monospace: "Lucida Console",Consolas,"Courier",monospace; --title-bar-height: 20px; }
+.mac-os-11 { --title-bar-height: 28px; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI Emoji", "SF Pro", sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5 { white-space: pre-wrap; }
+body { margin: 0px; padding: 0px; height: auto; inset: 0px; font-size: 1rem; line-height: 1.42857; overflow-x: hidden; background: inherit; }
+iframe { margin: auto; }
+a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 36px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p *, #write.first-line-indent svg * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+.typora-export .task-list-item input { pointer-events: none; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; image-orientation: from-image; }
+img:not([height]) { height: auto; }
+button, input, select, textarea { color: inherit; font: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+svg sub, svg sup { position: static; }
+.nodeLabel p { padding-right: 2px; padding-left: 2px; }
+.typora-export .nodeLabel p { padding-right: 0px; padding-left: 0px; }
+foreignobject { overflow: visible; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 4; }
+p { orphans: 4; }
+li p { orphans: 1; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px; }
+thead, tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right: 0px; background-color: inherit; }
+.CodeMirror-linenumber { user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; position: relative; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; }
+.md-fences-adv-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+svg { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; -webkit-tap-highlight-color: transparent; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li blockquote { margin: 1rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; font-variant-ligatures: no-common-ligatures; }
+  #write { margin-top: 0px; border-color: transparent !important; padding-top: 0px !important; padding-bottom: 0px !important; }
+  .typora-export * { print-color-adjust: exact; }
+  .typora-export #write { break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+  .is-mac table { break-inside: avoid; }
+  #write > p:nth-child(1) { margin-top: 0px; }
+  .typora-export-show-outline .typora-export-sidebar { display: none; }
+  figure { overflow-x: visible; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+#write.first-line-indent p > .md-image:only-child:not(.md-img-error) img { left: -2em; position: relative; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+.MathJax_ref { fill: currentcolor; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus, [contenteditable="false"]:active, [contenteditable="false"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.reversefootnote { font-family: ui-monospace, sans-serif; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.6; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="flow"] svg, [lang="mermaid"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom: 0px; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; }
+.highlight td, .highlight tr { border: 0px; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+.md-expand mark .md-meta { opacity: 0.3 !important; }
+mark .md-meta { color: rgb(0, 0, 0); }
+@media print {
+  .typora-export h1, .typora-export h2, .typora-export h3, .typora-export h4, .typora-export h5, .typora-export h6 { break-inside: avoid; }
+}
+.md-diagram-panel .messageText { stroke: none !important; }
+.md-diagram-panel .start-state { fill: var(--node-fill); }
+.md-diagram-panel .edgeLabel rect { opacity: 1 !important; }
+.md-fences.md-fences-math { font-size: 1em; }
+.md-fences-advanced:not(.md-focus) { padding: 0px; white-space: nowrap; border: 0px; }
+.md-fences-advanced:not(.md-focus) { background: inherit; }
+.mermaid-svg { margin: auto; }
+.typora-export-show-outline .typora-export-content { max-width: 1440px; margin: auto; display: flex; flex-direction: row; }
+.typora-export-sidebar { width: 300px; font-size: 0.8rem; margin-top: 80px; margin-right: 18px; }
+.typora-export-show-outline #write { --webkit-flex: 2; flex: 2 1 0%; }
+.typora-export-sidebar .outline-content { position: fixed; top: 0px; max-height: 100%; overflow: hidden auto; padding-bottom: 30px; padding-top: 60px; width: 300px; }
+@media screen and (max-width: 1024px) {
+  .typora-export-sidebar, .typora-export-sidebar .outline-content { width: 240px; }
+}
+@media screen and (max-width: 800px) {
+  .typora-export-sidebar { display: none; }
+}
+.outline-content li, .outline-content ul { margin-left: 0px; margin-right: 0px; padding-left: 0px; padding-right: 0px; list-style: none; overflow-wrap: anywhere; }
+.outline-content ul { margin-top: 0px; margin-bottom: 0px; }
+.outline-content strong { font-weight: 400; }
+.outline-expander { width: 1rem; height: 1.42857rem; position: relative; display: table-cell; vertical-align: middle; cursor: pointer; padding-left: 4px; }
+.outline-expander::before { content: ""; position: relative; font-family: Ionicons; display: inline-block; font-size: 8px; vertical-align: middle; }
+.outline-item { padding-top: 3px; padding-bottom: 3px; cursor: pointer; }
+.outline-expander:hover::before { content: ""; }
+.outline-h1 > .outline-item { padding-left: 0px; }
+.outline-h2 > .outline-item { padding-left: 1em; }
+.outline-h3 > .outline-item { padding-left: 2em; }
+.outline-h4 > .outline-item { padding-left: 3em; }
+.outline-h5 > .outline-item { padding-left: 4em; }
+.outline-h6 > .outline-item { padding-left: 5em; }
+.outline-label { cursor: pointer; display: table-cell; vertical-align: middle; text-decoration: none; color: inherit; }
+.outline-label:hover { text-decoration: underline; }
+.outline-item:hover { border-color: rgb(245, 245, 245); background-color: var(--item-hover-bg-color); }
+.outline-item:hover { margin-left: -28px; margin-right: -28px; border-left: 28px solid transparent; border-right: 28px solid transparent; }
+.outline-item-single .outline-expander::before, .outline-item-single .outline-expander:hover::before { display: none; }
+.outline-item-open > .outline-item > .outline-expander::before { content: ""; }
+.outline-children { display: none; }
+.info-panel-tab-wrapper { display: none; }
+.outline-item-open > .outline-children { display: block; }
+.typora-export .outline-item { padding-top: 1px; padding-bottom: 1px; }
+.typora-export .outline-item:hover { margin-right: -8px; border-right: 8px solid transparent; }
+.typora-export .outline-expander::before { content: "+"; font-family: inherit; top: -1px; }
+.typora-export .outline-expander:hover::before, .typora-export .outline-item-open > .outline-item > .outline-expander::before { content: "−"; }
+.typora-export-collapse-outline .outline-children { display: none; }
+.typora-export-collapse-outline .outline-item-open > .outline-children, .typora-export-no-collapse-outline .outline-children { display: block; }
+.typora-export-no-collapse-outline .outline-expander::before { content: "" !important; }
+.typora-export-show-outline .outline-item-active > .outline-item .outline-label { font-weight: 700; }
+.md-inline-math-container mjx-container { zoom: 0.95; }
+mjx-container { break-inside: avoid; }
+.md-alert.md-alert-note { border-left-color: rgb(9, 105, 218); }
+.md-alert.md-alert-important { border-left-color: rgb(130, 80, 223); }
+.md-alert.md-alert-warning { border-left-color: rgb(154, 103, 0); }
+.md-alert.md-alert-tip { border-left-color: rgb(31, 136, 61); }
+.md-alert.md-alert-caution { border-left-color: rgb(207, 34, 46); }
+.md-alert { padding: 0px 1em; margin-bottom: 16px; color: inherit; border-left: 0.25em solid rgb(0, 0, 0); }
+.md-alert-text-note { color: rgb(9, 105, 218); }
+.md-alert-text-important { color: rgb(130, 80, 223); }
+.md-alert-text-warning { color: rgb(154, 103, 0); }
+.md-alert-text-tip { color: rgb(31, 136, 61); }
+.md-alert-text-caution { color: rgb(207, 34, 46); }
+.md-alert-text { font-size: 0.9rem; font-weight: 700; }
+.md-alert-text svg { fill: currentcolor; position: relative; top: 0.125em; margin-right: 1ch; overflow: visible; }
+.md-alert-text-container::after { content: attr(data-text); text-transform: capitalize; pointer-events: none; margin-right: 1ch; }
+
+</style>
+<link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Open+Sans:400italic,700italic,700,400&amp;subset=latin,latin-ext' type='text/css' />
+<style type='text/css'  id="style-theme_css">:root {
+    --side-bar-bg-color: #fafafa;
+    --control-text-color: #777;
+}
+
+@include-when-export url(https://fonts.googleapis.com/css?family=Open+Sans:400italic,700italic,700,400&subset=latin,latin-ext);
+
+/* open-sans-regular - latin-ext_latin */
+  /* open-sans-italic - latin-ext_latin */
+    /* open-sans-700 - latin-ext_latin */
+    /* open-sans-700italic - latin-ext_latin */
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: "Open Sans","Clear Sans", "Helvetica Neue", Helvetica, Arial, 'Segoe UI Emoji', 'SF Pro', sans-serif;
+    color: rgb(51, 51, 51);
+    line-height: 1.6;
+}
+
+#write {
+    max-width: 96%;
+  	margin: 0 auto;
+  	padding: 10px;
+    padding-bottom: 100px;
+}
+
+@media only screen and (min-width: 1400px) {
+	#write {
+		max-width: 1024px;
+	}
+}
+
+@media only screen and (min-width: 1800px) {
+	#write {
+		max-width: 1200px;
+	}
+}
+
+#write > ul:first-child,
+#write > ol:first-child{
+    margin-top: 30px;
+}
+
+a {
+    color: #4183C4;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    position: relative;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
+    line-height: 1.4;
+    cursor: text;
+}
+h1:hover a.anchor,
+h2:hover a.anchor,
+h3:hover a.anchor,
+h4:hover a.anchor,
+h5:hover a.anchor,
+h6:hover a.anchor {
+    text-decoration: none;
+}
+h1 tt,
+h1 code {
+    font-size: inherit;
+}
+h2 tt,
+h2 code {
+    font-size: inherit;
+}
+h3 tt,
+h3 code {
+    font-size: inherit;
+}
+h4 tt,
+h4 code {
+    font-size: inherit;
+}
+h5 tt,
+h5 code {
+    font-size: inherit;
+}
+h6 tt,
+h6 code {
+    font-size: inherit;
+}
+h1 {
+    font-size: 2.25em;
+    line-height: 1.2;
+    border-bottom: 1px solid #eee;
+}
+h2 {
+    font-size: 1.75em;
+    line-height: 1.225;
+    border-bottom: 1px solid #eee;
+}
+
+/*@media print {
+    .typora-export h1,
+    .typora-export h2 {
+        border-bottom: none;
+        padding-bottom: initial;
+    }
+
+    .typora-export h1::after,
+    .typora-export h2::after {
+        content: "";
+        display: block;
+        height: 100px;
+        margin-top: -96px;
+        border-top: 1px solid #eee;
+    }
+}*/
+
+h3 {
+    font-size: 1.5em;
+    line-height: 1.43;
+}
+h4 {
+    font-size: 1.25em;
+}
+h5 {
+    font-size: 1em;
+}
+h6 {
+   font-size: 1em;
+    color: #777;
+}
+p,
+blockquote,
+ul,
+ol,
+dl,
+table{
+    margin: 0.8em 0;
+}
+li>ol,
+li>ul {
+    margin: 0 0;
+}
+hr {
+    height: 2px;
+    padding: 0;
+    margin: 16px 0;
+    background-color: #e7e7e7;
+    border: 0 none;
+    overflow: hidden;
+    box-sizing: content-box;
+}
+
+li p.first {
+    display: inline-block;
+}
+ul,
+ol {
+    padding-left: 30px;
+}
+ul:first-child,
+ol:first-child {
+    margin-top: 0;
+}
+ul:last-child,
+ol:last-child {
+    margin-bottom: 0;
+}
+blockquote {
+    border-left: 4px solid #dfe2e5;
+    padding: 0 15px;
+    color: #777777;
+}
+blockquote blockquote {
+    padding-right: 0;
+}
+table {
+    padding: 0;
+    word-break: initial;
+}
+table tr {
+    border: 1px solid #dfe2e5;
+    margin: 0;
+    padding: 0;
+}
+table tr:nth-child(2n),
+thead {
+    background-color: #f8f8f8;
+}
+table th {
+    font-weight: bold;
+    border: 1px solid #dfe2e5;
+    border-bottom: 0;
+    margin: 0;
+    padding: 6px 13px;
+}
+table td {
+    border: 1px solid #dfe2e5;
+    margin: 0;
+    padding: 6px 13px;
+}
+table th:first-child,
+table td:first-child {
+    margin-top: 0;
+}
+table th:last-child,
+table td:last-child {
+    margin-bottom: 0;
+}
+
+.CodeMirror-lines {
+    padding-left: 4px;
+}
+
+.code-tooltip {
+    box-shadow: 0 1px 1px 0 rgba(0,28,36,.3);
+    border-top: 1px solid #eef2f2;
+}
+
+.md-fences,
+code,
+tt {
+    border: 1px solid #e7eaed;
+    background-color: #f8f8f8;
+    border-radius: 3px;
+    padding: 0;
+    padding: 2px 4px 0px 4px;
+    font-size: 0.9em;
+}
+
+code {
+    background-color: #f3f4f4;
+    padding: 0 2px 0 2px;
+}
+
+.md-fences {
+    margin-bottom: 15px;
+    margin-top: 15px;
+    padding-top: 8px;
+    padding-bottom: 6px;
+}
+
+
+.md-task-list-item > input {
+  margin-left: -1.3em;
+}
+
+@media print {
+    html {
+        font-size: 13px;
+    }
+    pre {
+        page-break-inside: avoid;
+        word-wrap: break-word;
+    }
+}
+
+.md-fences {
+	background-color: #f8f8f8;
+}
+#write pre.md-meta-block {
+	padding: 1rem;
+    font-size: 85%;
+    line-height: 1.45;
+    background-color: #f7f7f7;
+    border: 0;
+    border-radius: 3px;
+    color: #777777;
+    margin-top: 0 !important;
+}
+
+.mathjax-block>.code-tooltip {
+	bottom: .375rem;
+}
+
+.md-mathjax-midline {
+    background: #fafafa;
+}
+
+#write>h3.md-focus:before{
+	left: -1.5625rem;
+	top: .375rem;
+}
+#write>h4.md-focus:before{
+	left: -1.5625rem;
+	top: .285714286rem;
+}
+#write>h5.md-focus:before{
+	left: -1.5625rem;
+	top: .285714286rem;
+}
+#write>h6.md-focus:before{
+	left: -1.5625rem;
+	top: .285714286rem;
+}
+.md-image>.md-meta {
+    /*border: 1px solid #ddd;*/
+    border-radius: 3px;
+    padding: 2px 0px 0px 4px;
+    font-size: 0.9em;
+    color: inherit;
+}
+
+.md-tag {
+    color: #a7a7a7;
+    opacity: 1;
+}
+
+.md-toc { 
+    margin-top:20px;
+    padding-bottom:20px;
+}
+
+.sidebar-tabs {
+    border-bottom: none;
+}
+
+#typora-quick-open {
+    border: 1px solid #ddd;
+    background-color: #f8f8f8;
+}
+
+#typora-quick-open-item {
+    background-color: #FAFAFA;
+    border-color: #FEFEFE #e5e5e5 #e5e5e5 #eee;
+    border-style: solid;
+    border-width: 1px;
+}
+
+/** focus mode */
+.on-focus-mode blockquote {
+    border-left-color: rgba(85, 85, 85, 0.12);
+}
+
+header, .context-menu, .megamenu-content, footer{
+    font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+.file-node-content:hover .file-node-icon,
+.file-node-content:hover .file-node-open-state{
+    visibility: visible;
+}
+
+.mac-seamless-mode #typora-sidebar {
+    background-color: #fafafa;
+    background-color: var(--side-bar-bg-color);
+}
+
+.mac-os #write{
+    caret-color: AccentColor;
+}
+
+.md-lang {
+    color: #b4654d;
+}
+
+/*.html-for-mac {
+    --item-hover-bg-color: #E6F0FE;
+}*/
+
+#md-notification .btn {
+    border: 0;
+}
+
+.dropdown-menu .divider {
+    border-color: #e5e5e5;
+    opacity: 0.4;
+}
+
+.ty-preferences .window-content {
+    background-color: #fafafa;
+}
+
+.ty-preferences .nav-group-item.active {
+    color: white;
+    background: #999;
+}
+
+.menu-item-container a.menu-style-btn {
+    background-color: #f5f8fa;
+    background-image: linear-gradient( 180deg , hsla(0, 0%, 100%, 0.8), hsla(0, 0%, 100%, 0)); 
+}
+</style>
+<style type='text/css'  id="style-lp">ol, ul {padding-left: 40px}</style>
+
+<title>scheda_05-domande_cs</title>
+</head>
+<body class='typora-export'><div class='typora-export-content'>
+<div id='write'  class=''><h2 id='domande-su-cs'><span>Domande su C/S</span></h2><p><strong><span>Perché è necessario </span><code>msg.encode()</code><span> nel client e </span><code>msg.decode()</code><span> nel server? Cosa succederebbe inviando una stringa senza codificarla?</span></strong></p><details>
+<summary>Clicca per la risposta</summary><p><span>Le socket TCP trasportano </span><strong><span>byte</span></strong><span>, non stringhe. </span></p><ul><li><p><code>encode()</code><span> converte </span><code>str</code><span> → </span><code>bytes</code><span>; </span></p></li><li><p><code>decode()</code><span> fa l&#39;inverso. Se si passasse una </span><code>str</code><span> a </span><code>sendall</code><span> si otterrebbe </span><code>TypeError: a bytes-like object is required, not &#39;str&#39;</code><span>. </span></p></li></ul><p><span>Simmetricamente, </span><code>recv</code><span> restituisce </span><code>bytes</code><span> e senza </span><code>decode()</code><span> si confronterebbe/ stamperebbe un </span><code>bytes</code><span> con confronti errati.</span></p><p></details></p><p><strong><span>Perché il client non fa </span><code>bind</code><span> e chi assegna la porta locale al client?</span></strong></p><details>
+<summary>Clicca per la risposta</summary><p><span>Il client non ha bisogno di una porta nota: nessuno deve &quot;trovarlo&quot;. Il </span><code>bind</code><span> implicito avviene al momento della </span><code>s.connect()</code><span>: il sistema operativo assegna automaticamente una </span><strong><span>porta dinamica</span></strong><span> (nel range 49152–65535) e l&#39;IP dell&#39;interfaccia usata per raggiungere il server.</span></p><p></details></p><p><strong><span>Cosa fa esattamente </span><code>s.accept()</code><span> e perché è descritto come &quot;processo bloccato&quot;?</span></strong></p><details>
+<summary>Clicca per la risposta</summary><p><code>s.accept()</code><span> estrae la prima connessione completata dalla coda di </span><code>listen</code><span> e restituisce:</span>
+<span>a) una </span><strong><span>nuova socket</span></strong><span> </span><code>conn</code><span> dedicata a quel client</span>
+<span>b) l&#39;indirizzo del PC connesso </span><code>addr</code><span>: una tupla formata da IP e porta. </span>
+<span>È </span><strong><span>bloccante</span></strong><span> perché se la coda è vuota il processo resta sospeso dal SO finché non arriva una connessione (o si verifica un errore/interruzione).</span></p><p></details></p><p><strong><span>Perché il server usa due socket (</span><code>s</code><span> e </span><code>conn</code><span>) mentre il client ne usa una sola? Qual è il ruolo di ciascuna?</span></strong></p><details>
+<summary>Clicca per la risposta</summary><p><code>s</code><span> è la </span><strong><span>socket di ascolto</span></strong><span>: resta in </span><code>listen</code><span> e serve solo ad accettare </span><em><span>nuove</span></em><span> connessioni; non trasporta dati applicativi. </span>
+<code>conn</code><span> è la </span><strong><span>socket di connessione</span></strong><span>: è quella creata da </span><code>accept()</code><span> e serve per scambiare dati con </span><em><span>quel</span></em><span> client. </span>
+<span>Il client invece ha una sola socket perché è lui a iniziare la connessione: la stessa socket usata in </span><code>connect()</code><span> è poi quella su cui invia/riceve.</span></p><p></details></p><p><strong><span>Perché alla fine il server chiude sia </span><code>conn</code><span> che </span><code>s</code><span>, e in quale ordine? Cosa succederebbe se chiudesse solo </span><code>conn</code><span>?</span></strong></p><details>
+<summary>Clicca per la risposta</summary><ul><li><p><code>conn</code><span> va chiusa perché rappresenta la connessione con il client (chiuderla invia il FIN e libera le risorse di quella connessione). </span></p></li><li><p><code>s</code><span> va chiusa perché è la socket di ascolto: se resta aperta il processo continua a tenere occupata la porta e il SO non la libera. </span></p></li><li><p><span>L&#39;ordine tipico è </span><strong><span>prima </span><code>conn</code><span>, poi </span><code>s</code></strong><span> (si chiude la connessione attiva, poi quella di servizio). Se chiudesse solo </span><code>conn</code><span>, la porta resterebbe in ascolto (il processo potrebbe ancora accettare). Alla terminazione del processo comunque il SO chiuderebbe </span><code>s</code><span>; ma concettualmente è sbagliato lasciare aperta la socket di ascolto.</span></p></li></ul><p></details></p><p><strong><span>Cosa rappresenta il parametro 10 in questa istruzione </span><code>s.listen(10)</code><span>?</span></strong></p><details>
+<summary>Clicca per la risposta</summary><p><span>È la </span><strong><span>lunghezza massima della coda delle connessioni in attesa</span></strong><span> (backlog): quante connessioni completate dal three-way handshake possono restare in attesa di essere prelevate da </span><code>accept()</code><span>. Non è il numero massimo di client simultanei gestiti: oltre il backlog il SO può rifiutare o far ritrasmettere il SYN.</span></p><p></details></p><p><strong><span>Cosa succede a </span><code>recv(4096)</code><span> se un messaggio supera i 4096 byte?</span></strong></p><details>
+<summary>Clicca per la risposta</summary><p><code>recv(4096)</code><span> restituisce </span><strong><span>al massimo</span></strong><span> 4096 byte: il messaggio verrà spezzato in più chiamate. Il codice attuale tratta ogni </span><code>recv</code><span> come un messaggio intero, quindi un messaggio lungo verrebbe elaborato a pezzi (e </span><code>print</code><span> mostrerebbe frammenti, il confronto con </span><code>&#39;exit&#39;</code><span> fallirebbe). Inoltre TCP non garantisce che un </span><code>recv</code><span> corrisponda a un </span><code>send</code><span>: può anche </span><strong><span>coalescere</span></strong><span> più messaggi piccoli in una sola lettura. Servirebbe un framing applicativo (lunghezza prefissata, delimitatore, ecc.).</span></p><p></details></p><p><strong><span>Cosa succederebbe cambiando </span><code>remote_ip</code><span> nel client con un IP diverso da </span><code>127.0.0.1</code><span>? Quali condizioni di rete servono?</span></strong></p><details>
+<summary>Clicca per la risposta</summary><p><code>127.0.0.1</code><span> è il loopback: funziona solo sulla stessa macchina. Con un IP diverso il client tenta di raggiungere un host remoto: servono (a) che il server sia in ascolto su un&#39;interfaccia raggiungibile (non solo loopback, es. </span><code>0.0.0.0</code><span> o l&#39;IP della LAN), (b) connettività IP tra le due macchine, (c) che un eventuale firewall consenta la porta, (d) che il </span><code>bind</code><span> del server sia coerente con l&#39;indirizzo usato. Altrimenti si ottiene </span><code>ConnectionRefusedError</code><span> o timeout.</span></p><p></details></p><p><strong><span>Perché client e server devono usare la stessa porta</span></strong><span> (nei nostri esempi</span><code>8000</code><span>)</span><strong><span>? Chi la sceglie e perché non è arbitraria?</span></strong></p><details>
+<summary>Clicca per la risposta</summary><p><span>La porta identifica il </span><strong><span>servizio</span></strong><span> sul server: il client deve connettersi alla porta su cui il server è in ascolto, altrimenti il SYN arriva a una porta chiusa → RST → </span><code>ConnectionRefusedError</code><span>. La sceglie lo sviluppatore del server (o lo standard, per porte note); il client la conosce a priori (configurazione/ DNS/ convenzione). Non è arbitraria nel senso che deve essere </span><strong><span>concordata</span></strong><span> tra le due parti e non in conflitto con altri servizi; lato client invece la porta sorgente è scelta dal SO.</span></p><p></details></p><p><strong><span>Cosa distingue </span><code>AF_INET</code><span> e </span><code>SOCK_STREAM</code><span>? Quali altre combinazioni esistono e cosa cambierebbe?</span></strong></p><details>
+<summary>Clicca per la risposta</summary><ul><li><p><code>AF_INET</code><span> → famiglia di indirizzi </span><strong><span>IPv4</span></strong><span> , oppure </span><code>AF_INET6</code><span> per IPv6,</span></p></li><li><p><code>SOCK_STREAM</code><span> → tipo </span><strong><span>orientato alla connessione</span></strong><span>, affidabile, ordinato, implica </span><strong><span>TCP</span></strong><span>. </span>
+<code>SOCK_DGRAM</code><span> → connectionless, non affidabile, UDP, senza connessione, non affidabile. </span>
+<span>Cambiando tipo cambierebbero le API: con UDP niente </span><code>listen/accept/connect</code><span>, si usano </span><code>sendto/recvfrom</code><span>, e non c&#39;è garanzia di consegna/ordine.</span></p></li></ul><p></details></p><p><strong><span>Cosa succede se si avvia il client prima del server? Che eccezione si ottiene e perché?</span></strong></p><details>
+<summary>Clicca per la risposta</summary><p><span>La </span><code>connect()</code><span> invia SYN alla porta remota: se nessuno è in ascolto, il SO del server risponde con RST e il client riceve </span><strong><code>ConnectionRefusedError</code></strong><span> (ECONNREFUSED). Se invece il pacchetto viene scartato da firewall/host irraggiungibile si può avere timeout o </span><code>OSError</code><span> diverso. Il client termina con eccezione non gestita.</span></p><p></details></p><p><strong><span>Cosa succede se si avviano due client contemporaneamente? Il server attuale li gestisce? Dove si blocca?</span></strong></p><details>
+<summary>Clicca per la risposta</summary><p><span>Il server accetta </span><strong><span>un solo</span></strong><span> client: dopo </span><code>accept()</code><span> entra nel ciclo di </span><code>recv</code><span> su </span><code>conn</code><span> e non torna più su </span><code>accept()</code><span>. Il secondo client può completare il three-way handshake (se c&#39;è spazio nel backlog) e restare in coda, ma i suoi dati </span><strong><span>non vengono letti</span></strong><span> finché il primo non chiude. Il server quindi </span><strong><span>non è concorrente</span></strong><span>: si blocca nel ciclo </span><code>recv</code><span> del primo client. Per gestirli servirebbero thread/processi o I/O multiplexing (</span><code>select</code><span>/</span><code>asyncio</code><span>) che spero di fare più avanti.</span></p><p></details></p><p><strong><span>Cosa succede se il server viene riavviato subito dopo la chiusura? Potrebbe comparire </span><code>Address already in use</code><span>? Perché?</span></strong></p><details>
+<summary>Clicca per la risposta</summary><p><span>Sì. Se la socket era in stato </span><code>TIME_WAIT</code><span> (o comunque la porta non è ancora rilasciata), il </span><code>bind</code><span> fallisce con </span><strong><code>OSError: [Errno 98] Address already in use</code></strong><span>. La soluzione tipica è </span>
+<code>s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)</code>
+<span> </span><strong><span>prima</span></strong><span> del </span><code>bind</code><span>, che consente il riuso dell&#39;indirizzo in </span><code>TIME_WAIT</code><span>.</span></p><p><span> </span></details></p><p><strong><code>conn.recv(4096).strip()</code><span> restituisce sempre un messaggio completo?</span></strong></p><details>
+<summary>Clicca per la risposta</summary><p><strong><span>No.</span></strong><span> TCP è uno </span><strong><span>stream di byte</span></strong><span>: non conserva i confini dei messaggi. Un </span><code>recv</code><span> può restituire:</span></p><ul><li><p><span>meno byte di quanti inviati (frammentazione),</span></p></li><li><p><span>più </span><code>send</code><span> coalesciti in una sola lettura,</span></p></li><li><p><span>un messaggio spezzato tra due </span><code>recv</code><span>.</span>
+<span>Qui funziona solo perché i messaggi sono piccoli, inviati uno alla volta e tipicamente arrivano interi su loopback. In generale serve un </span><strong><span>framing applicativo</span></strong><span> (prefisso di lunghezza, delimitatore, o messaggi a dimensione fissa) e un loop di lettura che accumuli finché il messaggio non è completo.</span></p></li></ul><p><span> </span></details></p><p><strong><span>Lo </span><code>.strip()</code><span> sul risultato di </span><code>recv</code><span> è innocuo?</span></strong></p><details>
+<summary>Clicca per la risposta</summary><p><strong><span>No, non sempre.</span></strong><span> </span><code>.strip()</code><span> rimuove spazi, tabulazioni e newline </span><strong><span>in testa e in coda</span></strong><span> al messaggio: se il contenuto originale ha spazi significativi (es. </span><code>&quot;ciao &quot;</code><span> o un messaggio vuoto </span><code>&quot; &quot;</code><span>), vengono persi. Nel caso didattico serve a normalizzare l&#39;input e a far funzionare il confronto con </span><code>&#39;exit&#39;</code><span>, ma in un protocollo reale potrebbe essere una scelta rischiosa.</span></p><p><span> </span></details></p></div></div>
+</body>
+</html>
