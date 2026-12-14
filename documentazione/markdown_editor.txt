@@ -1,6 +1,0 @@
-Per editare un file MD (mark down) si può utilizzare qualsiasi editor di testo oppure Visua Studio Code.
-
-Se si desidera utilizzare un editor dedicato ai file MD, sotto windows si può utilizzare MARKTEST. 
-
-Per l'installazione lanciare da CMD il seguente comando:
-winget install marktext
